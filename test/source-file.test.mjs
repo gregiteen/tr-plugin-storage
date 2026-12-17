@@ -31,6 +31,19 @@ test('changing file and mismatched mount evidence fail closed',()=>withFixture(a
  const mismatched=await sourceFilePlan({file},{...deps,inventory:async()=>({mounts:[],pools:[]})});
  assert.equal(mismatched.reason,'source-mount-unverified');
 }));
+test('protected or ambiguous source mounts cannot produce a file placement proposal',()=>withFixture(async(root,file)=>{
+ const deps=nativeFixture();
+ for(const protection of ['backup-protected','music-only','temporary-protected','system-protected',undefined]){
+  const r=await sourceFilePlan({file},{...deps,inventory:async()=>{const m=await deps.inventory();m.mounts[0].protection=protection;return m;}});
+  assert.equal(r.reason,'protected-source');assert.equal(r.placement,null);
+ }
+ for(const change of [{kind:'alias'},{kind:'transient'}]){
+  const r=await sourceFilePlan({file},{...deps,inventory:async()=>{const m=await deps.inventory();Object.assign(m.mounts[0],change);return m;}});
+  assert.equal(r.reason,'source-mount-unverified');assert.equal(r.placement,null);
+ }
+ const incomplete=await sourceFilePlan({file},{...deps,inventory:async()=>({...await deps.inventory(),skipped:1})});
+ assert.equal(incomplete.reason,'source-mount-unverified');assert.equal(incomplete.placement,null);
+}));
 test('exclusive copy drill restores exact content, preserves source and rejects overwrites',async()=>{
  const r=await copyDrill();assert.equal(r.bytes,65536);assert.equal(r.copyVerified,true);assert.equal(r.restoreVerified,true);assert.equal(r.sourcePreserved,true);assert.equal(r.overwriteRejected,true);assert.equal(r.productionTransferVerified,false);assert.equal(r.actualReclaimedBytes,0);
 });

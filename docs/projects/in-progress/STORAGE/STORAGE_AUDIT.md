@@ -1,5 +1,16 @@
 # STORAGE — Audit
 
+## Cross-owner AI control integration — 2026-12-17 (IC-v2)
+
+**Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).
+
+Tier A read-only distinct from B/C writes/restore; backup bytes are not current authority or witness freshness.
+
+
+## Unified source-mount protection — 2026-12-17 UTC
+
+Single-file planning lacked the directory planner's protected-source check. A fixture reproduced a capacity proposal on a protected mount. Both now reject protected/ambiguous source mount evidence before producing placement.
+
 ## Cleanup safety refusal — 2026-12-17 UTC
 
 The live System Monitor dry-run exited nonzero with an explicit process-ownership refusal; Storage previously discarded that receipt as unread. Preserve the distinction without interpreting its zero estimate as measured capacity. The underlying owner coverage remains unavailable.

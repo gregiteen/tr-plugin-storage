@@ -1,5 +1,16 @@
 # STORAGE — Architecture
 
+## Cross-owner AI control integration — 2026-12-17 (IC-v2)
+
+**Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).
+
+Storage retention/recovery; Auth keys; SSSS checkpoint semantics; Mesh transport; resource owner restore. Ordinary backup is not monotonic witness.
+
+
+## Unified source-mount protection — 2026-12-17 UTC
+
+Both source planners use the shared sourceMountAllowed predicate in mounts.mjs. The macOS Data exception applies only to canonical /Users/ paths classified system-protected; it never overrides backup classification. No transfer authorization follows from a match.
+
 ## Cleanup safety refusal — 2026-12-17 UTC
 
 The cleanup adapter recognizes only fresh, empty, exact process-ownership refusal receipts from a nonzero owner exit; malformed or other errors remain unread. Pressure and Home project the blocked state without estimating recovery.

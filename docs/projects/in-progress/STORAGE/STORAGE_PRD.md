@@ -1,5 +1,16 @@
 # STORAGE — PRD
 
+## Cross-owner AI control integration — 2026-12-17 (IC-v2)
+
+**Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).
+
+Preserve independently pinned checkpoint, nonce/epoch/revocation and identity on restore; stale backup cannot re-enable effects. Separate removal approval and verified restore.
+
+
+## Unified source-mount protection — 2026-12-17 UTC
+
+Single-file and directory previews must apply the same mount protection policy. An unknown, transient, alias, backup, music-only or temporary protected source must not produce a placement proposal.
+
 ## Cleanup safety refusal — 2026-12-17 UTC
 
 A blocked cleanup preview must state the safety reason and leave estimated reclaimable bytes unknown, with zero actual reclamation and no transfer authorization.

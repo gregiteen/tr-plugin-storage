@@ -1,5 +1,16 @@
 # STORAGE — Development Plan
 
+## Cross-owner AI control integration — 2026-12-17 (IC-v2)
+
+**Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).
+
+Keep Tier A independent; ST-009/016/017 G2 disposable restore/replay. No actual cleanup, deletion, backup or restore.
+
+
+## Unified source-mount protection — 2026-12-17 UTC
+
+ST-016 regression: prove both source paths reject protected and ambiguous mounts, verify the narrow Data firmlink exception, rerun full owner gates and resynchronize the packaged Core test fixture as needed.
+
 ## Cleanup safety refusal — 2026-12-17 UTC
 
 Verify the blocked owner receipt through negative tests and live CLI readback; retain ST-016 owner coverage and atomic safety gaps. No cleanup mutation is authorized.

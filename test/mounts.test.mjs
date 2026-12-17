@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseMounts,normalizeAPFS,collectMounts} from '../mounts.mjs';
+import {parseMounts,normalizeAPFS,collectMounts,sourceMountAllowed} from '../mounts.mjs';
 const df='Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/disk5s1 100 20 70 20% /Volumes/Logic\n/dev/disk5s3 100 10 70 10% /Volumes/My Passport\noverlay 100 20 70 20% /containers/x\ntmpfs 10 1 9 10% /run\n';
+test('Data firmlink exception is limited to canonical user paths and system classification',()=>{
+ const mount={path:'/System/Volumes/Data',kind:'filesystem',protection:'system-protected'};
+ assert.equal(sourceMountAllowed(mount,'/Users/example/file'),true);
+ for(const p of ['/System/Volumes/Data/Users/example/file','/UsersOther/file','/private/tmp/file'])assert.equal(sourceMountAllowed(mount,p),false);
+ assert.equal(sourceMountAllowed({...mount,protection:'backup-protected'},'/Users/example/file'),false);
+ assert.equal(sourceMountAllowed({...mount,kind:'alias'},'/Users/example/file'),false);
+});
 test('mount paths with spaces and protected mounts',()=>{
   const {mounts,skipped}=parseMounts(df);
   assert.equal(skipped,0);
