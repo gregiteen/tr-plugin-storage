@@ -6,11 +6,33 @@
   "packageManager": "npm@12.2.3",
   "description": "Unified mesh and cloud filestore inventory, capacity, backup, restore and safe storage lifecycle management",
   "files": [
-    "plugin.json", "DESIGN.md", "README.md", "LICENSE",
-    "cli.mjs", "inventory.mjs", "mounts.mjs", "icloud.mjs", "drive.mjs", "drive-scan.mjs",
-    "backup.mjs", "cleanup.mjs", "pressure.mjs", "placement.mjs", "source-file.mjs", "directory-plan.mjs", "activity.mjs", "copy-drill.mjs", "cross-pool-drill.mjs", "capacity-history.mjs", "records.mjs",
-    "storage.registry.json", "storage.registry.lock.json", "storage-capacity.primitive.json",
-    "storage-checkpoint.primitive.json", "skills/storage/SKILL.md", "ui/home.js"
+    "plugin.json",
+    "DESIGN.md",
+    "README.md",
+    "LICENSE",
+    "cli.mjs",
+    "inventory.mjs",
+    "mounts.mjs",
+    "icloud.mjs",
+    "drive.mjs",
+    "drive-scan.mjs",
+    "backup.mjs",
+    "cleanup.mjs",
+    "pressure.mjs",
+    "placement.mjs",
+    "source-file.mjs",
+    "directory-plan.mjs",
+    "activity.mjs",
+    "copy-drill.mjs",
+    "cross-pool-drill.mjs",
+    "capacity-history.mjs",
+    "records.mjs",
+    "storage.registry.json",
+    "storage.registry.lock.json",
+    "storage-capacity.primitive.json",
+    "storage-checkpoint.primitive.json",
+    "skills/storage/SKILL.md",
+    "ui/home.js"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -22,7 +44,7 @@
     "@gregiteen/ssss-cli": "0.17.0"
   },
   "devDependencies": {
-    "total-recall-brain": "3.52.27"
+    "total-recall-brain": "3.52.28"
   },
   "license": "MIT"
 }
