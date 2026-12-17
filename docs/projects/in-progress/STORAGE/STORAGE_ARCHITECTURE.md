@@ -117,4 +117,6 @@ cross-pool-drill.mjs composes native mount/APFS observations with canonical pare
 
 Cross-pool verifier uses O_NOFOLLOW/O_NONBLOCK descriptor reads and exact 64 KiB bounds, compares identity and timestamps before/after reads and rechecks each owned name before unlink. No recursive removal; no guarantee against all concurrent path substitutions.
 
+Activity receipt validation must bind each positive reason to its matching partial coverage, reject contradictory unavailable reasons, and accept path-unread states only without positive protection claims. Legacy direct coverage remains optional. No new ownership registry or authorization.
+
 Directory planner tracks per-name metadata alongside inode deduplication. Independent 5-second final revalidation budget follows owner activity lookup. regularFileCopyEstimateBytes is a decimal string, copyEstimateScope identifies its per-name estimate and overhead exclusion; externalLinkPossible may be null when coverage is partial.

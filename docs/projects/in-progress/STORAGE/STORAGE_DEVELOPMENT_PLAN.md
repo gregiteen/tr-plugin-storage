@@ -124,4 +124,6 @@ Local generated cross-pool round trip proven on internal Data and AI Models offl
 
 76 owner tests and repeated live generated cross-pool round trip passed. Proceed to exact package and authenticated terminal-only denial; retain atomic direct-run and production recovery gaps.
 
+ST-016 next bounded increment: validate System Monitor activity receipt reason/state/coverage consistency; add regression tests for conflicting reasons and preserve valid path-changed and legacy receipts. Re-run owner gate; do not mark atomic ownership complete.
+
 ST-017 accounting and alias regression fixed; 7/7 focused tests. Full owner gate and exact bundle synchronization required. Atomic direct ownership remains a separate cross-owner contract: SSSS FileLeaseStore is exact-target only, current managed workspace protocol checks ancestors/descendants. Do not replace with independent leases or modify live preflight during concurrent owner changes.

@@ -105,4 +105,6 @@ Allow explicit generated-data cross-pool recovery drills in existing designated 
 
 Fixture recovery must verify recorded file identity and bounded exact content before unlinking; reject replaced, linked, modified or unexpected files rather than deleting them.
 
+Reject contradictory activity receipts (positive claim without matching partial coverage, unavailable claim with observed coverage, or positive claim on an unread path); preserve unknown activity and no mutation authorization.
+
 Report regular-file copy estimate as the sum of per-path maximum logical and allocated bytes; disclose overhead exclusion. Revalidate each observed file name and directory after activity lookup. Partial evidence cannot produce a full-copy placement or assert absent external links.
