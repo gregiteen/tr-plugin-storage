@@ -7,6 +7,10 @@
 Storage retention/recovery; Auth keys; SSSS checkpoint semantics; Mesh transport; resource owner restore. Ordinary backup is not monotonic witness.
 
 
+## Backup evidence provenance — 2026-12-17 UTC
+
+Read schema_version 1 with exactly one self node and its automations array. Reject unknown envelopes; omit malformed or mismatched-node rows and mark incomplete coverage. Preserve duplicate conflict quarantine and never infer recovery.
+
 ## Unified source-mount protection — 2026-12-17 UTC
 
 Both source planners use the shared sourceMountAllowed predicate in mounts.mjs. The macOS Data exception applies only to canonical /Users/ paths classified system-protected; it never overrides backup classification. No transfer authorization follows from a match.

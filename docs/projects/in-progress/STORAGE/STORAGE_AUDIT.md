@@ -7,6 +7,10 @@
 Tier A read-only distinct from B/C writes/restore; backup bytes are not current authority or witness freshness.
 
 
+## Backup evidence provenance — 2026-12-17 UTC
+
+The backup projection previously walked arbitrary nested response objects, allowing action/diagnostic objects to masquerade as jobs. A failing adversarial fixture reproduced the defect.
+
 ## Unified source-mount protection — 2026-12-17 UTC
 
 Single-file planning lacked the directory planner's protected-source check. A fixture reproduced a capacity proposal on a protected mount. Both now reject protected/ambiguous source mount evidence before producing placement.

@@ -7,6 +7,10 @@
 Keep Tier A independent; ST-009/016/017 G2 disposable restore/replay. No actual cleanup, deletion, backup or restore.
 
 
+## Backup evidence provenance — 2026-12-17 UTC
+
+ST-009/010: regression-test injected nested evidence, foreign nodes, malformed envelopes and valid local outcomes. Verify live owner compatibility; retain production restore and release gates.
+
 ## Unified source-mount protection — 2026-12-17 UTC
 
 ST-016 regression: prove both source paths reject protected and ambiguous mounts, verify the narrow Data firmlink exception, rerun full owner gates and resynchronize the packaged Core test fixture as needed.

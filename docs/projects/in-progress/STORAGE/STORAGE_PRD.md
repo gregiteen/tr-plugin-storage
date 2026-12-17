@@ -7,6 +7,10 @@
 Preserve independently pinned checkpoint, nonce/epoch/revocation and identity on restore; stale backup cannot re-enable effects. Separate removal approval and verified restore.
 
 
+## Backup evidence provenance — 2026-12-17 UTC
+
+Backup outcomes must derive only from the versioned local Automations owner record collection, with node identity binding. Nested actions and diagnostics must never establish backup status.
+
 ## Unified source-mount protection — 2026-12-17 UTC
 
 Single-file and directory previews must apply the same mount protection policy. An unknown, transient, alias, backup, music-only or temporary protected source must not produce a placement proposal.
