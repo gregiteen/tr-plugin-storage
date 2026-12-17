@@ -26,7 +26,7 @@ const live=async(op,args)=>{
 // Only known safe commands use live runtime. Private provider/account cases are synthetic.
 const pressure=await live('pressure',['--target','40GB','--json']);
 assert.equal(pressure.effect,'preview-only');assert.equal(pressure.actualReclaimedBytes,0);
-const results={pressure,inventory:{coverage:'partial',disks:[{hostname:'fixture-offline',state:'offline',availableBytes:null}],providers:[]},mounts:{nodes:[]},'backup-health':{coverage:'local-automation-metadata-only',jobs:[{name:'Fixture backup',lastRun:{state:'failed'},restoreVerified:false}]},'cleanup-plan':{state:'unread',estimatedReclaimableBytes:null,actualReclaimedBytes:0,candidates:[]},'shared-drives':{drives:[]},'drive-scan':{coverage:'partial',files:0,knownBytes:'0',pendingScopes:1,largest:[]}};
+const results={pressure,inventory:{coverage:'partial',disks:[{hostname:'fixture-offline',state:'offline',availableBytes:null}],providers:[]},mounts:{nodes:[]},'backup-health':{coverage:'local-automation-metadata-only',sourceComplete:false,jobs:[{name:'Fixture backup',outcome:'failed',lastRun:{state:'failed'},lastRunAgeMs:7200000,restoreVerified:false},{name:'Conflicting fixture',outcome:'conflicting-evidence',lastRun:null,restoreVerified:false}]},'cleanup-plan':{state:'unread',estimatedReclaimableBytes:null,actualReclaimedBytes:0,candidates:[]},'shared-drives':{drives:[]},'drive-scan':{coverage:'partial',files:0,knownBytes:'0',pendingScopes:1,largest:[]}};
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
@@ -55,7 +55,12 @@ try{
  await home.waitFor({state:'visible'});
  await frame.getByText('Capacity source:',{exact:false}).waitFor();
  await frame.getByText('fixture-offline',{exact:true}).waitFor();
- await frame.getByText('Not verified',{exact:true}).waitFor();
+ await frame.getByText('Fixture backup',{exact:true}).waitFor();
+ await frame.getByText('Conflicting evidence',{exact:true}).waitFor();
+ await frame.getByText('2h at observation',{exact:true}).waitFor();
+ await frame.getByText('Automation metadata: Partial or conflicting',{exact:false}).waitFor();
+ await frame.getByText('Production restore evidence: not verified',{exact:true}).waitFor();
+ assert.equal(await frame.getByText('Not verified',{exact:true}).count(),2);
  await frame.getByRole('button',{name:'Preview placement'}).click();
  await frame.getByText('No transfer or reclamation is authorized by this preview.',{exact:true}).waitFor({timeout:65000});
  await frame.getByRole('button',{name:'Preview safe caches'}).click();

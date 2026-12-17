@@ -81,3 +81,10 @@ test('exact byte formatting preserves int64 values, never displays unknown as ze
  assert.match(gb('9223372036854775807'),/9,223,372,036,854,775,807 B$/);
  assert.equal(gb(null),'Unavailable');assert.equal(gb(Number.MAX_SAFE_INTEGER+1),'Unavailable');assert.equal(gb(0),'0 B');
 });
+
+test('backup Home distinguishes missing coverage, failure and conflicts without inferring restore proof',async()=>{
+ const {backupView}=await import('../ui/home.js');
+ const unknown=backupView({coverage:'unread',jobs:[]});assert.equal(unknown.failed,null);assert.equal(unknown.complete,false);
+ const v=backupView({coverage:'local-automation-metadata-only',sourceComplete:false,jobs:[{name:'failure',outcome:'failed',lastRunAgeMs:7200000},{outcome:'reported-success',restoreVerified:true},{outcome:'conflicting-evidence'},{outcome:'unobserved'}]});
+ assert.equal(v.failed,1);assert.equal(v.reportedSuccess,1);assert.equal(v.unobserved,1);assert.equal(v.uncertain,1);assert.equal(v.rows[0].age,'2h at observation');assert.ok(v.rows.every(j=>j.restore==='Not verified'));
+});

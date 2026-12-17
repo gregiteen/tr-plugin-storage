@@ -90,3 +90,7 @@ Single-file placement preview must distinguish logical and allocated bytes, disc
 Home must invalidate host- and input-bound asynchronous results on scope change or disconnect, refuse stale data/cursors and terminal-only operations, retain independent failures, expose exact bytes alongside compact capacity units, and show backup schedule outcomes separately from restore verification. Real-browser acceptance includes the native opaque-origin frame; authenticated host acceptance remains a distinct gate.
 
 Release routing must accurately advertise Storage's four observation and fixture tasks, not generic scaffold guidance or nonexistent run commands. Authenticated dashboard verification remains separate from the installed native-frame test. Generated machine-local state is not part of a source commit or public runtime.
+
+Backup evidence must distinguish scheduler-reported success, failure, missing run, unverified outcome and conflicting records. A reported success requires exit 0 and valid nonfuture run timestamp; none of these states implies a verified restore. Expose run age and completeness without claiming RPO/RTO.
+
+Home displays backup risk categories and run age, with unknown counts when evidence is unavailable. Reported job success cannot be promoted to verified production recovery, including malformed or conflicting owner responses.
