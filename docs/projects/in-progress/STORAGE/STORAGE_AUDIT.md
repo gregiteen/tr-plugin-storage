@@ -1,5 +1,9 @@
 # STORAGE — Audit
 
+## Current release and cross-owner evidence — 2026-12-17 22:34 UTC
+
+Current evidence supersedes older readiness snapshots: owner 9e42b90 privately published; clean full gate f5be3eb0-2e6a-4573-91c4-718fae48cd65 (3/3). Core 3.52.28 exact published gate 2cd7aad9-ddc4-405e-ac6f-2817b42e0b60 (9/9, 4894 passed, 11 skipped). Private Storage runtime b26a4db is pinned on cloud and MacBook, matching SHA-256 102abe6390b90b3efee6754ad99be7e5e60b10674362f7eafc0e8c60e93071d3. Cloud Core HTTP 500 repaired; authenticated loopback Home, details and status HTTP 200, terminal-only denied 403. No production HTTPS browser acceptance. Automations inventory exceeded 60s; Mini owner fix restores backup-health in 7.135s, with one failed and seven unobserved. Encrypted fixture recovery passed again; production backup/restore remains unverified.
+
 ## Cross-owner AI control integration — 2026-12-17 (IC-v2)
 
 **Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).

@@ -1,5 +1,9 @@
 # STORAGE — Architecture
 
+## Current release and cross-owner evidence — 2026-12-17 22:34 UTC
+
+Core exact Git installer owns private rollout and source receipts. Cloud server repair used restricted-mode admission and a controlled service restart; existing Auth scopes unchanged, a short-lived read-only config:read/brain:global verification credential was revoked. Automations 1.4.18 owner removes unrelated plugin hashing but retains schedule metadata and historical event replay; Storage consumes the versioned self-node collection. No public sharing, production transfer, local daemon or schedule activation.
+
 ## Cross-owner AI control integration — 2026-12-17 (IC-v2)
 
 **Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).

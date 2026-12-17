@@ -1,5 +1,9 @@
 # STORAGE — PRD
 
+## Current release and cross-owner evidence — 2026-12-17 22:34 UTC
+
+Release acceptance distinguishes exact private install, authenticated API, production HTTPS browser, and actual backup recovery. Never equate generated Restic recovery with a production restore. Require authoritative Automations inventory without altering schedule activation or inferring success from unreadable coverage. Preserve cleanup refusal, protected-source policy and independent authorization.
+
 ## Cross-owner AI control integration — 2026-12-17 (IC-v2)
 
 **Proposed interfaces:** IC-04/08/10. Shared research design: `tr-plugin-ai-safety:research/ai-control-integration-20261217.md` (SHA-256 `f4eb1188083a6fad1fa4992cba21f0324352a68176a0368a95728a4e4e49bf98`).
