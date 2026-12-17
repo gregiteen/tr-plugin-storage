@@ -16,7 +16,7 @@ const {pluginFrameDocument,allowedFrameCommand,browserPluginOperations,pluginCom
 const manifest=JSON.parse(await readFile(installedRoot?join(installedRoot,'plugin.json'):new URL('../plugin.json',import.meta.url),'utf8'));
 const source=await readFile(installedRoot?join(installedRoot,'ui/home.js'):new URL('../ui/home.js',import.meta.url),'utf8');
 const ops=browserPluginOperations({manifest,cli:manifest.cli}).filter(c=>c.effect==='read').map(c=>c.name);
-for(const op of ['copy-drill','restore-drill','source-file-plan'])assert.ok(!ops.includes(op));
+for(const op of ['copy-drill','restore-drill','source-file-plan','directory-plan','cross-pool-drill'])assert.ok(!ops.includes(op));
 const allowed=new Set(ops),channel='storage-browser-acceptance';
 const execute=promisify(execFile);
 const live=async(op,args)=>{

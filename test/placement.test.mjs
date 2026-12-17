@@ -29,3 +29,9 @@ test('native inventory failure produces unread preview, not fabricated eligibili
  const r=await collectPlacement({sizeBytes:1},async()=>{throw Error('fixture failure');});
  assert.equal(r.state,'unread');assert.equal(r.transferAuthorized,false);
 });
+
+test('temporary mounted filesystems never qualify even with a distinct large pool',()=>{
+ const temporary=volume('/private/tmp/fixture/mount','tmp',100e9);
+ const r=placementPlan({mounts:{...mounts,mounts:[...mounts.mounts,temporary],pools:[...mounts.pools,pool('tmp',100e9)]},sizeBytes:1,now});
+ assert.ok(!r.candidates.some(c=>c.path===temporary.path));assert.ok(r.excluded.some(c=>c.path===temporary.path&&c.reason==='protected-or-unknown-policy'));
+});

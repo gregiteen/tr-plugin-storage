@@ -8,7 +8,7 @@
   "files": [
     "plugin.json", "DESIGN.md", "README.md", "LICENSE",
     "cli.mjs", "inventory.mjs", "mounts.mjs", "icloud.mjs", "drive.mjs", "drive-scan.mjs",
-    "backup.mjs", "cleanup.mjs", "pressure.mjs", "placement.mjs", "source-file.mjs", "copy-drill.mjs", "capacity-history.mjs", "records.mjs",
+    "backup.mjs", "cleanup.mjs", "pressure.mjs", "placement.mjs", "source-file.mjs", "directory-plan.mjs", "activity.mjs", "copy-drill.mjs", "cross-pool-drill.mjs", "capacity-history.mjs", "records.mjs",
     "storage.registry.json", "storage.registry.lock.json", "storage-capacity.primitive.json",
     "storage-checkpoint.primitive.json", "skills/storage/SKILL.md", "ui/home.js"
   ],

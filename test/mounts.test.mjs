@@ -21,3 +21,8 @@ test('failed remote reads are not empty successful inventories',async()=>{
   const result=await collectMounts(async args=>args[1]==='nodes'?{nodes:[{id:'2',hostname:'remote',online:true,access_state:'configured'}]}:{success:false});
   assert.equal(result.nodes[0].state,'unread');
 });
+
+test('real disk mounted below a temporary root is protected',()=>{
+ const {mounts}=parseMounts('Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/disk9 100 10 90 10% /private/tmp/test/mount\n/dev/disk8 100 10 90 10% /tmp-data\n');
+ assert.equal(mounts[0].protection,'temporary-protected');assert.equal(mounts[1].protection,'unclassified');
+});

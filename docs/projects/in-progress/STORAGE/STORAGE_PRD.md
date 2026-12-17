@@ -94,3 +94,13 @@ Release routing must accurately advertise Storage's four observation and fixture
 Backup evidence must distinguish scheduler-reported success, failure, missing run, unverified outcome and conflicting records. A reported success requires exit 0 and valid nonfuture run timestamp; none of these states implies a verified restore. Expose run age and completeness without claiming RPO/RTO.
 
 Home displays backup risk categories and run age, with unknown counts when evidence is unavailable. Reported job success cannot be promoted to verified production recovery, including malformed or conflicting owner responses.
+
+Directory analysis must be explicit terminal-only metadata inspection, with bounded traversal, unique-inode and per-path byte totals distinguished, unknown exclusive reclamation and no placement estimate for partial scans. Never follow symlink entries or enter protected or nested mount roots intentionally; report exclusions and changed evidence. No transfer authorization.
+
+Source previews must expose positive process/registered-checkout protection signals through System Monitor. Partial or unavailable evidence cannot establish inactivity. Temporary mounted filesystems are excluded from placement, even with independent capacity.
+
+Expose recent preflight workspace protection as partial evidence only. Preserve compatibility with older System Monitor receipts, but reject unsupported direct coverage and positive claims without matching partial evidence.
+
+Allow explicit generated-data cross-pool recovery drills in existing designated writable fixture parents only. Require distinct device and verified pool identities, current sufficient capacity, safe destination policy, exclusive writes, source preservation, matching recovery hashes and scoped cleanup. No production transfer authorization.
+
+Fixture recovery must verify recorded file identity and bounded exact content before unlinking; reject replaced, linked, modified or unexpected files rather than deleting them.

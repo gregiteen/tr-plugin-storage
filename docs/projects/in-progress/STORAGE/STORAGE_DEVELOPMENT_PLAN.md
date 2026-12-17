@@ -113,3 +113,13 @@ Release checkpoint: freeze the reviewed Storage owner revision independently; re
 Backup risk lane added explicit outcome and age reporting while Core release verification remains held. 62 owner tests pass. Production backup identity and recovery still require owner-authorized investigation; preserve prior deny boundary and existing schedules. Re-sync changed backup.mjs and repeat exact packaged acceptance after concurrent Core work stabilizes.
 
 Backup outcome reporting and Home projection now pass 63 owner tests and isolated native frame acceptance. Freeze this owner increment and synchronize the exact runtime when Core release owner can accept the change; repeat packaged and clean-source gates. Production recovery identity and authorization remain unresolved.
+
+ST-017 directory metadata preview implemented and tested; next verify authenticated bridge rejects directory-plan, exact package acceptance and owner activity evidence (ST-016), then designated cross-pool fixture recovery and independent measurement. Do not tick full ST-017 until activity, destination policy and recovery ranking are verified.
+
+ST-016/017 positive activity evidence integration verified live; direct-run lease and scratch ownership, race-safe removal and destination policy/recovery proof remain open. System Monitor focused path-activity tests 4/4, Storage 71/71. No managed ownership probe while MetaHarness disabled. Next verify exact packages and designated cross-pool fixture, then owner-level activity leases before production mutation.
+
+ST-016 direct acknowledgment integration verified: 65/65 System Monitor focused and 72/72 Storage tests. Retain ST-016 open for atomic direct workspace and external scratch ownership, final full owner gates and exact package verification. Cross-pool recovery remains independent; no live copy or delete authorization.
+
+Local generated cross-pool round trip proven on internal Data and AI Models offload: 65536 bytes and exact hashes, no overwrite or source loss, fixture cleanup verified. 75 owner tests and plugin-check pass. Next close authenticated terminal-only denial for directory-plan and cross-pool-drill in exact package, full owner gates, atomic direct and scratch claims, recovery-cost ranking and remote/production evidence separately. Do not tick ST-008/017 overall from this tiny local fixture.
+
+76 owner tests and repeated live generated cross-pool round trip passed. Proceed to exact package and authenticated terminal-only denial; retain atomic direct-run and production recovery gaps.
