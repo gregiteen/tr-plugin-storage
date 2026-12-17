@@ -32,3 +32,43 @@ test('changed file evidence is partial and external hardlinks cannot establish r
  const changed=await directoryPlan({directory:join(dir,'child')},{...deps(),stat:async(p,o)=>{if(p===file&&++reads===2)await truncate(file,2);return lstat(p,o);}});
  assert.ok(changed.partialReasons.includes('source-changed'));assert.equal(changed.placement,null);
 }));
+
+test('mixed sparse and allocation-heavy files reserve per-path maxima instead of aggregate maxima',()=>fixture(async dir=>{
+ const sparse=join(dir,'sparse'),dense=join(dir,'dense');
+ await writeFile(sparse,'a');await writeFile(dense,'b');
+ const r=await directoryPlan({directory:dir},{...deps(),stat:async(p,o)=>{
+  const s=await lstat(p,o);
+  if(p===sparse){s.size=1048576n;s.blocks=8n;}
+  if(p===dense){s.size=1n;s.blocks=2048n;}
+  return s;
+ }});
+ assert.equal(r.state,'metadata-observed');
+ assert.equal(r.source.pathLogicalBytes,'1048577');
+ assert.equal(r.source.pathAllocatedBytes,'1052672');
+ assert.equal(r.source.regularFileCopyEstimateBytes,'2097152');
+ assert.equal(r.placement.sizeBytes,2097152);
+ assert.equal(r.source.copyEstimateScope,'sum-per-path-max-logical-allocated-excludes-overhead');
+ assert.equal(r.transferAuthorized,false);
+}));
+test('revalidates every hardlink name even if only a non-first alias changes',()=>fixture(async dir=>{
+ const a=join(dir,'first'),b=join(dir,'second');
+ await writeFile(a,'content');await link(a,b);
+ let alias;const visited=new Set();
+ const r=await directoryPlan({directory:dir},{...deps(),
+  stat:async(p,o)=>{
+   const s=await lstat(p,o);
+   if(p===a||p===b){
+    if(!visited.has(p)){visited.add(p);if(visited.size===2)alias=p;}
+    else if(p===alias)s.ino+=1n;
+   }
+   return s;
+  }
+ });
+ assert.equal(r.state,'partial');assert.ok(r.partialReasons.includes('source-changed'));
+ assert.equal(r.placement,null);assert.equal(r.source.externalLinkPossible,null);
+}));
+test('activity observation is followed by full metadata revalidation and partial link uncertainty',()=>fixture(async dir=>{
+ const p=join(dir,'file');await writeFile(p,'a');
+ const r=await directoryPlan({directory:dir},{...deps(),activity:async()=>{await truncate(p,1024);return {state:'unverified'};}});
+ assert.equal(r.state,'partial');assert.ok(r.partialReasons.includes('source-changed'));assert.equal(r.source.externalLinkPossible,null);assert.equal(r.placement,null);
+}));

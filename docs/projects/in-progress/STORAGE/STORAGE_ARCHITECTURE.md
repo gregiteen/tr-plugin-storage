@@ -116,3 +116,5 @@ Storage activity adapter consumes the System Monitor directCoverage and allowlis
 cross-pool-drill.mjs composes native mount/APFS observations with canonical parent and generated directory identities; requires distinct devices/pools, uses COPYFILE_EXCL, SHA-256, and nonrecursive cleanup of only generated names. Revalidates pool and parent identities between phases. Does not depend on MetaHarness, schedule, production source or a new registry. Not an atomic directory lease; partial or ambiguous writes may leave own fixture evidence for inspection.
 
 Cross-pool verifier uses O_NOFOLLOW/O_NONBLOCK descriptor reads and exact 64 KiB bounds, compares identity and timestamps before/after reads and rechecks each owned name before unlink. No recursive removal; no guarantee against all concurrent path substitutions.
+
+Directory planner tracks per-name metadata alongside inode deduplication. Independent 5-second final revalidation budget follows owner activity lookup. regularFileCopyEstimateBytes is a decimal string, copyEstimateScope identifies its per-name estimate and overhead exclusion; externalLinkPossible may be null when coverage is partial.

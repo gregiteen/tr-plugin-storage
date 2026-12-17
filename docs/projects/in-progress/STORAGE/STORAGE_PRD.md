@@ -104,3 +104,5 @@ Expose recent preflight workspace protection as partial evidence only. Preserve 
 Allow explicit generated-data cross-pool recovery drills in existing designated writable fixture parents only. Require distinct device and verified pool identities, current sufficient capacity, safe destination policy, exclusive writes, source preservation, matching recovery hashes and scoped cleanup. No production transfer authorization.
 
 Fixture recovery must verify recorded file identity and bounded exact content before unlinking; reject replaced, linked, modified or unexpected files rather than deleting them.
+
+Report regular-file copy estimate as the sum of per-path maximum logical and allocated bytes; disclose overhead exclusion. Revalidate each observed file name and directory after activity lookup. Partial evidence cannot produce a full-copy placement or assert absent external links.

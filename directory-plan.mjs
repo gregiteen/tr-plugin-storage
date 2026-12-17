@@ -24,8 +24,8 @@ export async function directoryPlan({directory,maxEntries=2000,reserveBytes=0},{
   // macOS firmlinks report Data for normal /Users paths; never enter /System itself.
   if(sourceMount.protection!=='unclassified'&&!(sourceMount.path==='/System/Volumes/Data'&&within(directory,'/Users')))return unread('protected-source');
   const nested=new Set(all.mounts.filter(m=>m.path!==row.path&&within(m.path,directory)).map(m=>m.path));
-  const started=clock(),reasons=new Set(),seen=new Map(),queue=[{path:directory,before:first}],directories=[];
-  let entries=0,files=0,folders=0,links=0,other=0,logical=0n,allocated=0n,pathLogical=0n,pathAllocated=0n,shared=0;
+  const started=clock(),reasons=new Set(),seen=new Map(),queue=[{path:directory,before:first}],directories=[],filePaths=[];
+  let entries=0,files=0,folders=0,links=0,other=0,logical=0n,allocated=0n,pathLogical=0n,pathAllocated=0n,copyEstimate=0n,shared=0;
   while(queue.length){
    if(entries>=maxEntries||clock()-started>=10000){reasons.add(entries>=maxEntries?'entry-budget':'time-budget');break;}
    const item=queue.pop();let handle;
@@ -46,7 +46,11 @@ export async function directoryPlan({directory,maxEntries=2000,reserveBytes=0},{
      if(s.isDirectory()){queue.push({path:p,before:s});continue;}
      if(!s.isFile()){other++;reasons.add('special-file');continue;}
      if(![s.size,s.blocks,s.nlink].every(valid)||s.nlink<1n){reasons.add('invalid-size');continue;}
-     files++;pathLogical+=s.size;pathAllocated+=s.blocks*512n;
+     files++;pathLogical+=s.size;const diskBytes=s.blocks*512n;pathAllocated+=diskBytes;
+     // Sum per-name maxima: aggregate maxima undercount mixed sparse/compressed
+     // and allocation-heavy files. This excludes metadata/target allocation overhead.
+     copyEstimate+=s.size>diskBytes?s.size:diskBytes;
+     filePaths.push({path:p,before:s});
      const key=s.dev+':'+s.ino,prior=seen.get(key);
      if(prior){if(!same(prior.before,s))reasons.add('source-changed');prior.count++;continue;}
      seen.set(key,{path:p,before:s,count:1});
@@ -58,17 +62,18 @@ export async function directoryPlan({directory,maxEntries=2000,reserveBytes=0},{
   }
   // Revalidate observed entries, bounded by the same traversal count. A concurrent
   // mutation still cannot be ruled out: this is neither a lease nor a snapshot.
-  for(const item of [...directories,...seen.values()]){
-   if(clock()-started>=15000){reasons.add('revalidation-budget');break;}
+  const evidence=await activity(directory),sourceActivity=evidence?.state??'unverified';
+  const verifyStarted=clock();
+  for(const item of [...directories,...filePaths]){
+   if(clock()-verifyStarted>=5000){reasons.add('revalidation-budget');break;}
    try{if(await canonical(item.path)!==item.path||!same(item.before,await stat(item.path,{bigint:true})))reasons.add('source-changed');}
    catch{reasons.add('source-changed');}
   }
-  const evidence=await activity(directory),sourceActivity=evidence?.state??'unverified';
   if(!same(first,await stat(directory,{bigint:true}))||await canonical(directory)!==directory)reasons.add('source-changed');
-  const copyBytes=safe(pathLogical>pathAllocated?pathLogical:pathAllocated);
+  const copyBytes=safe(copyEstimate);
   if(copyBytes===null)reasons.add('size-overflow');
   const complete=reasons.size===0;
-  const source={path:directory,mount:row.path,protection:sourceMount.protection,observedAt:new Date(clock()).toISOString(),entries,files,folders,symlinks:links,specialFiles:other,uniqueFiles:seen.size,hardlinkedFiles:shared,externalLinkPossible:[...seen.values()].some(x=>BigInt(x.count)<x.before.nlink),logicalBytes:logical.toString(),allocatedBytes:allocated.toString(),pathLogicalBytes:pathLogical.toString(),pathAllocatedBytes:pathAllocated.toString(),exclusiveReclaimableBytes:null,usage:'unknown'};
+  const source={path:directory,mount:row.path,protection:sourceMount.protection,observedAt:new Date(clock()).toISOString(),entries,files,folders,symlinks:links,specialFiles:other,uniqueFiles:seen.size,hardlinkedFiles:shared,externalLinkPossible:[...seen.values()].some(x=>BigInt(x.count)<x.before.nlink)?true:complete?false:null,logicalBytes:logical.toString(),allocatedBytes:allocated.toString(),pathLogicalBytes:pathLogical.toString(),pathAllocatedBytes:pathAllocated.toString(),regularFileCopyEstimateBytes:copyEstimate.toString(),copyEstimateScope:'sum-per-path-max-logical-allocated-excludes-overhead',exclusiveReclaimableBytes:null,usage:'unknown'};
   // Partial observations are never used as a full-directory copy-size proposal.
   const placement=complete&&copyBytes>0&&Number.isSafeInteger(copyBytes+reserveBytes)?{...placementPlan({mounts:all,sourceMount:row.path,sizeBytes:copyBytes,reserveBytes}),sourceActivity}:null;
   return {...base,sourceActivity,activityEvidence:evidence,state:complete?'metadata-observed':'partial',coverage:complete?'bounded-traversal-complete':'partial',partialReasons:[...reasons].sort(),source,placement};
