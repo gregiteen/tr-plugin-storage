@@ -1,5 +1,9 @@
 # STORAGE — Architecture
 
+## Cleanup safety refusal — 2026-12-17 UTC
+
+The cleanup adapter recognizes only fresh, empty, exact process-ownership refusal receipts from a nonzero owner exit; malformed or other errors remain unread. Pressure and Home project the blocked state without estimating recovery.
+
 ## Release boundaries and evidence model — 2026-12-17 UTC
 
 Maintain a single owner for each capability. Storage composes read-only projections; System Monitor/Project Manager own activity and reclamation, Mesh owns transport, Auth owns credentials, Google Accounts owns Drive, Restic supplies encrypted backup/restore, SSSS owns persistent signed records, Plugin Manager/Core own distribution. No extra registry, transport or scheduler. Tier A runtime uses only observed read contracts plus isolated terminal-only drills, with production writes absent. Unknown or stale evidence must remain unknown; an explicit capacity proposal is never an authorization.

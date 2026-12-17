@@ -14,3 +14,12 @@ test('unsafe owner results rejected',async()=>{
  }
 });
 test('owner outage explicit',async()=>assert.equal((await cleanupPlan(async()=>{throw Error();},{home})).state,'unread'));
+test('nonzero owner exit preserves verified safety refusal but never a reclaim estimate',async()=>{
+ const blocked={...preview(),at:new Date().toISOString(),free_after:1000,steps:[],estimated_reclaimable_bytes:0,skipped:'process ownership inventory unavailable; cleanup skipped',errors:['process ownership inventory failed; no cleanup performed']};
+ const call=data=>async()=>{throw Object.assign(Error('owner exited'),{code:1,stdout:JSON.stringify(data)});};
+ const r=await cleanupPlan(call(blocked),{home});
+ assert.equal(r.state,'blocked');assert.equal(r.reason,'process-ownership-unavailable');assert.equal(r.estimatedReclaimableBytes,null);assert.equal(r.actualReclaimedBytes,0);assert.deepEqual(r.candidates,[]);
+ for(const data of [{...blocked,reclaimed_bytes:1},{...blocked,free_after:1001},{...blocked,steps:preview().steps},{...blocked,at:'2000-01-01'},{...blocked,skipped:'other error'},preview()]){
+  const result=await cleanupPlan(call(data),{home});assert.equal(result.state,'unread');assert.equal(result.estimatedReclaimableBytes,null);
+ }
+});

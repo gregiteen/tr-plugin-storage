@@ -1,5 +1,9 @@
 # STORAGE — Development Plan
 
+## Cleanup safety refusal — 2026-12-17 UTC
+
+Verify the blocked owner receipt through negative tests and live CLI readback; retain ST-016 owner coverage and atomic safety gaps. No cleanup mutation is authorized.
+
 ## Authoritative next delivery plan — 2026-12-17 UTC
 
 Stop adding isolated features until the first usable release candidate is closed. This supersedes the older ordered sequences below; all existing task IDs and later product scope are retained. 55/55 owner tests and 73/73 prior Core focused tests are evidence, not release completion. MetaHarness remains disabled; execute directly using owners and Project Manager.

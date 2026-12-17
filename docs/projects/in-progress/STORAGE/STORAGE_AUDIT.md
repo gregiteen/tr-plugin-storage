@@ -1,5 +1,9 @@
 # STORAGE — Audit
 
+## Cleanup safety refusal — 2026-12-17 UTC
+
+The live System Monitor dry-run exited nonzero with an explicit process-ownership refusal; Storage previously discarded that receipt as unread. Preserve the distinction without interpreting its zero estimate as measured capacity. The underlying owner coverage remains unavailable.
+
 ## Release-readiness reassessment — 2026-12-17 UTC
 
 This section supersedes earlier current-status summaries; retain the dated evidence below. Project Manager reports 5/17 completed, 12 open, one canonical checkout, no extra worktrees, no commits/upstream and 34 untracked entries. Plugin Manager lifecycle audit currently passes all checks except gitStatus. The global linked v0.1.0 is development, not a distributed release. Last verified owner suite: 55/55, plugin-check passed; last Core packaged test used the earlier 46-test runtime (73/73 focused Core tests, 14/14 package checks); subsequent placement/source/copy additions require a fresh sync and package run. No final artifact digest or browser acceptance exists for the current runtime.

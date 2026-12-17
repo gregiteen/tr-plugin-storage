@@ -17,6 +17,11 @@ test('stale samples and invalid estimates stay unknown',()=>{
  const r=pressureReport({sample,history,cleanup:{...cleanup,actualReclaimedBytes:1},mounts,now:now+121000});
  assert.equal(r.state,'unread');assert.equal(r.freeBytes,null);assert.equal(r.cacheEstimateBytes,null);
 });
+test('blocked cache preview remains an unknown estimate and explains the safety refusal',()=>{
+ const r=pressureReport({sample,history,cleanup:{...cleanup,state:'blocked',reason:'process-ownership-unavailable'},mounts,now});
+ assert.equal(r.cachePreviewState,'blocked');assert.equal(r.cachePreviewReason,'process-ownership-unavailable');
+ assert.equal(r.cacheEstimateBytes,null);assert.equal(r.estimatedRemainingShortfallBytes,null);assert.equal(r.actualReclaimedBytes,0);
+});
 test('same-pool destination is excluded and critical pressure explicit',()=>{
  const r=pressureReport({sample:{...sample,disk:{...sample.disk,free:9e9}},mounts:{...mounts,mounts:mounts.mounts.map(m=>({...m,capacityPoolId:'internal'}))},now});
  assert.equal(r.state,'critical');assert.equal(r.externalCandidates.length,0);

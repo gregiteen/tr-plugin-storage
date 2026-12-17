@@ -1,5 +1,9 @@
 # STORAGE — PRD
 
+## Cleanup safety refusal — 2026-12-17 UTC
+
+A blocked cleanup preview must state the safety reason and leave estimated reclaimable bytes unknown, with zero actual reclamation and no transfer authorization.
+
 ## First-release user journey and success criteria — 2026-12-17 UTC
 
 Prioritize an operator's actual question: "What is consuming space, what is protected, what can I safely consider, and can I recover?" Ship a usable read-only control plane before adding an autonomous storage manager. Home leads with capacity pressure, freshness, protection and recovery health; settings and provider details belong below or in secondary panels. Distinguish capacity matches from authorized destinations; no production mutation controls in the first release.
