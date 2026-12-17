@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {generateKeyPairSync} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {exportBundle} from '@gregiteen/ssss-cli/bundle';
+import {capacityEnvelope,createStorageKernel} from '../records.mjs';
+test('native VFS capacity operation, replay, signed event chain and actual private export profiles',async t=>{
+ const root=await mkdtemp(join(tmpdir(),'storage-ssss-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const vaultRoot=join(root,'vault'),eventRoot=join(vaultRoot,'.events'),registryDir=join(root,'registry');
+ await mkdir(join(registryDir,'extensions'),{recursive:true});
+ const {readFile}=await import('node:fs/promises');
+ await writeFile(join(registryDir,'extensions','storage.json'),await readFile(new URL('../storage.registry.json',import.meta.url)));
+ const {publicKey,privateKey}=generateKeyPairSync('ml-dsa-87');
+ const signing={keyId:'fixture',privateKey};
+ const options={vaultRoot,eventRoot,signing};
+ let kernel=createStorageKernel(options);
+ const workspaceId='storage-fixture';
+ const principal={id:'storage-fixture-service',kind:'service',workspaceIds:[workspaceId],capabilities:['storage:p_cfe33d8f71fa403033b3:*@storage/capacity/**'],authentication:{provider:'fixture',assurance:'verified'}};
+ const payload={workspaceId,sourceRef:'synthetic-private-node-123',observedAt:'2026-12-16T01:00:00.000Z',availableBytes:'12345678901234567890',coverage:'quota-only'};
+ const op=capacityEnvelope(payload);
+ assert.equal((await kernel.execute(op,{})).success,false);
+ const result=await kernel.execute(op,{principal});assert.equal(result.success,true,JSON.stringify(result));
+ kernel=createStorageKernel(options);
+ const replay=await kernel.execute(op,{principal});assert.equal(replay.success,true,JSON.stringify(replay));
+ const conflicting=capacityEnvelope({...payload,availableBytes:'1'});
+ assert.equal((await kernel.execute(conflicting,{principal})).success,false);
+ assert.equal((await kernel.execute({...conflicting,idempotency_key:'different-key'},{principal})).success,false);
+ const keyFile=join(root,'fixture-public.pem');
+ await writeFile(keyFile,publicKey.export({type:'spki',format:'pem'}));
+ const cli=fileURLToPath(new URL('../node_modules/@gregiteen/ssss-cli/scripts/ssss.mjs',import.meta.url));
+ const output=execFileSync(process.execPath,[cli,'events','verify',vaultRoot,'--workspace',workspaceId,'--public-key','fixture='+keyFile,'--require-post-quantum'],{encoding:'utf8'});
+ const verified=JSON.parse(output);assert.equal(verified.valid??verified.ok,true,output);
+ for(const profile of ['sale','template','backup']){
+   const bundle=exportBundle(vaultRoot,{profile,registryDir,registryNames:['storage']});
+   assert.equal(JSON.stringify(bundle).includes(payload.sourceRef),profile==='backup',profile);
+ }
+});
+test('invalid receipt values rejected',()=>assert.throws(()=>capacityEnvelope({workspaceId:'x',sourceRef:'x',observedAt:'invalid',availableBytes:'0',coverage:'quota-only'})));

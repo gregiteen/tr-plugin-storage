@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseMounts,normalizeAPFS,collectMounts} from '../mounts.mjs';
+const df='Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/disk5s1 100 20 70 20% /Volumes/Logic\n/dev/disk5s3 100 10 70 10% /Volumes/My Passport\noverlay 100 20 70 20% /containers/x\ntmpfs 10 1 9 10% /run\n';
+test('mount paths with spaces and protected mounts',()=>{
+  const {mounts,skipped}=parseMounts(df);
+  assert.equal(skipped,0);
+  assert.equal(mounts[1].path,'/Volumes/My Passport');
+  assert.deepEqual(mounts.map(m=>m.protection),['music-only','backup-protected','unclassified','unclassified']);
+  assert.deepEqual(mounts.map(m=>m.kind),['filesystem','filesystem','alias','transient']);
+  assert.ok(mounts.every(m=>!m.additive));
+});
+test('APFS volumes point to one shared capacity pool',()=>{
+  const {mounts}=parseMounts(df);
+  const pools=normalizeAPFS({Containers:[{APFSContainerUUID:'pool',CapacityCeiling:102400,CapacityFree:71680,Volumes:[{DeviceIdentifier:'disk5s1',APFSVolumeUUID:'logic'},{DeviceIdentifier:'disk5s3',APFSVolumeUUID:'backup',Roles:['Backup']}]}]},mounts);
+  assert.equal(pools.length,1);
+  assert.equal(pools[0].availableBytes,71680);
+  assert.equal(mounts[0].capacityPoolId,mounts[1].capacityPoolId);
+});
+test('failed remote reads are not empty successful inventories',async()=>{
+  const result=await collectMounts(async args=>args[1]==='nodes'?{nodes:[{id:'2',hostname:'remote',online:true,access_state:'configured'}]}:{success:false});
+  assert.equal(result.nodes[0].state,'unread');
+});

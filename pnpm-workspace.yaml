@@ -1,0 +1,3 @@
+nodeLinker: isolated
+virtualStoreType: global
+packageImportMethod: auto

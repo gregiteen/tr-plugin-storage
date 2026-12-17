@@ -1,0 +1,23 @@
+node_modules/
+.env*
+# Generated local agent state and harness adapters (preserve on disk)
+/.agent/
+/.openhands/
+# Regenerable registry inspection reports
+/storage-capacity.inspect.json
+/storage-checkpoint.inspect.json
+.agent/skills/total-recall/
+dist/
+reports/
+.DS_Store
+INSTRUCTIONS.md
+AGENTS.md
+
+# Total Recall brain state (machine-local: holds a live PAT)
+.agent/skills/total-recall/config/brain.json
+.agent/skills/total-recall/config/brain.json.bak-*
+.agent/skills/total-recall/config/keys.jsonl
+.agent/skills/total-recall/config/secrets.enc
+.agent/skills/total-recall/config/secrets.enc.bak-*
+.agent/skills/total-recall/config/leader.json
+.agent/skills/total-recall/*.pid
