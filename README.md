@@ -19,6 +19,10 @@ Open the Storage plugin Home for the same read-only workflows. It distinguishes 
 
 Use `source-file-plan --file /absolute/file` for explicitly selected file metadata. `drive-browse`, `shared-drives` and `drive-scan` accept scoped account and folder inputs; see command help. `copy-drill` and `restore-drill` are terminal-only, isolated generated-data tests, not production recovery proof. The latter requires an available Restic executable.
 
+## Using this from an agent
+
+Use `total-recall storage --help` to discover the supported commands before inspecting capacity, backup health, file metadata or placement. Prefer `--json` for machine-readable results. Treat unread, partial and estimated evidence as distinct from verified measurements. Storage owns observation and recovery previews; System Monitor owns cleanup execution, Mesh owns transport, Auth owns credentials, and Google Accounts owns Drive access. Do not treat a placement or cleanup plan as authority to move or delete files. The generated-data copy and restore drills are terminal-only, isolated checks. No raw shell commands are claimed by Storage; its manifest declares the tasks it owns.
+
 ## Development and verification
 
 Use the declared npm lockfile (`npm ci`), Total Recall preflight, Project Manager, SSSS and the configured code-quality gates. Run `npm test` and `total-recall code-quality run --tier full`. Browser acceptance uses the existing Core Playwright dependency and cached Chromium with `node test/browser-home.mjs <core-checkout>`. The test uses the native frame contract, real read-only CLI queries and controlled failure fixtures; it is not authenticated-dashboard acceptance. The optional staged-runtime and CLI arguments allow the Core package verifier to exercise installed code.
