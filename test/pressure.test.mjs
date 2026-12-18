@@ -7,7 +7,7 @@ const history={rows:[{at,diskTotal:245e9,diskFree:13e9,swapUsed:12e9},{at:'2000-
 const cleanup={state:'observed',effect:'preview-only',actualReclaimedBytes:0,estimatedReclaimableBytes:2e9};
 const mounts={mounts:[{path:'/',capacityPoolId:'internal'},{path:'/Volumes/AI Models',kind:'filesystem',protection:'unclassified',capacityPoolId:'external'},{path:'/Volumes/Logic',kind:'filesystem',protection:'music-only',capacityPoolId:'external'},{path:'/Volumes/My Passport',kind:'filesystem',protection:'backup-protected',capacityPoolId:'external'}],pools:[{id:'internal',availableBytes:27e9},{id:'external',availableBytes:3600e9}]};
 test('pressure computes target deficit and safe preview without summing shared volumes',()=>{
- const r=pressureReport({sample,history,cleanup,mounts,now});
+ const r=pressureReport({sample,history,cleanup,mounts,now,pressureTargetVolume:'/Volumes/AI Models'});
  assert.equal(r.state,'pressure');assert.equal(r.shortfallBytes,13e9);assert.equal(r.estimatedRemainingShortfallBytes,11e9);
  assert.equal(r.history.lowestFreeBytes,13e9);assert.equal(r.history.peakSwapBytes,12e9);
  assert.equal(r.externalCandidates.length,1);assert.equal(r.externalCandidates[0].sharedAvailableBytes,3600e9);
@@ -23,7 +23,7 @@ test('blocked cache preview remains an unknown estimate and explains the safety 
  assert.equal(r.cacheEstimateBytes,null);assert.equal(r.estimatedRemainingShortfallBytes,null);assert.equal(r.actualReclaimedBytes,0);
 });
 test('same-pool destination is excluded and critical pressure explicit',()=>{
- const r=pressureReport({sample:{...sample,disk:{...sample.disk,free:9e9}},mounts:{...mounts,mounts:mounts.mounts.map(m=>({...m,capacityPoolId:'internal'}))},now});
+ const r=pressureReport({sample:{...sample,disk:{...sample.disk,free:9e9}},mounts:{...mounts,mounts:mounts.mounts.map(m=>({...m,capacityPoolId:'internal'}))},now,pressureTargetVolume:'/Volumes/AI Models'});
  assert.equal(r.state,'critical');assert.equal(r.externalCandidates.length,0);
 });
 

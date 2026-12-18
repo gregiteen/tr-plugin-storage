@@ -131,3 +131,10 @@ Fixture recovery must verify recorded file identity and bounded exact content be
 Reject contradictory activity receipts (positive claim without matching partial coverage, unavailable claim with observed coverage, or positive claim on an unread path); preserve unknown activity and no mutation authorization.
 
 Report regular-file copy estimate as the sum of per-path maximum logical and allocated bytes; disclose overhead exclusion. Revalidate each observed file name and directory after activity lookup. Partial evidence cannot produce a full-copy placement or assert absent external links.
+
+
+## 2026-12-17 — Disk-pressure recovery and external dependency consolidation
+Maintain 40 GiB target with protected owner cleanup, verified external shared dependency storage, and explicit restricted cloud maintenance. Preserve active workspace and protected data, report capacity deficit honestly; do not dispatch general automations or MetaHarness.
+
+## Configuration-driven volume protection (2026-12-18)
+No operator-specific volume name may be a literal in runtime code. Volume protection classes and the pressure target volume come from the operator's Storage settings (`settings.json`), not source. The operator's existing volumes keep their protection classes and target through that configuration.

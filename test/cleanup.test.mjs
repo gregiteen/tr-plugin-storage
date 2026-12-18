@@ -7,6 +7,10 @@ test('cleanup is owner-scoped preview only',async()=>{
  const result=await cleanupPlan(async args=>{assert.deepEqual(args,['system-monitor','cleanup','--dry-run','--host-caches-only','--json']);return preview();},{home});
  assert.equal(result.state,'observed');assert.equal(result.estimatedReclaimableBytes,123);assert.equal(result.actualReclaimedBytes,0);assert.equal(result.applySupported,false);
 });
+test('accepts the current System Monitor Codex bundle cache without widening the allowlist',async()=>{
+ const result=await cleanupPlan(async()=>({...preview(),steps:[{kind:'cache',path:home+'/Library/Caches/com.openai.codex',bytes:123,removed:false}]}),{home});
+ assert.equal(result.state,'observed');assert.equal(result.estimatedReclaimableBytes,123);
+});
 test('unsafe owner results rejected',async()=>{
  for(const change of [{dry_run:false},{reclaimed_bytes:1},{node_modules:['repo']},{steps:[{kind:'cache',path:'/Volumes/Logic',bytes:123,removed:false}]},{estimated_reclaimable_bytes:999}]){
   const result=await cleanupPlan(async()=>({...preview(),...change}),{home});

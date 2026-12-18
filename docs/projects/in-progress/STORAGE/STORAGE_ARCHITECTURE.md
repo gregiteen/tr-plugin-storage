@@ -143,3 +143,10 @@ Cross-pool verifier uses O_NOFOLLOW/O_NONBLOCK descriptor reads and exact 64 KiB
 Activity receipt validation must bind each positive reason to its matching partial coverage, reject contradictory unavailable reasons, and accept path-unread states only without positive protection claims. Legacy direct coverage remains optional. No new ownership registry or authorization.
 
 Directory planner tracks per-name metadata alongside inode deduplication. Independent 5-second final revalidation budget follows owner activity lookup. regularFileCopyEstimateBytes is a decimal string, copyEstimateScope identifies its per-name estimate and overhead exclusion; externalLinkPossible may be null when coverage is partial.
+
+
+## 2026-12-17 — Disk-pressure recovery and external dependency consolidation
+Storage consumes System Monitor guarded fleet-maintenance and Plugin Manager exact-lock shared store migration. Dependency placement uses Core's verified external storage contract. Keep local and cloud daemon restrictions; narrow opt-in integration and production cross-volume migration still require qualification.
+
+## Configuration-driven volume protection (2026-12-18)
+`settings.mjs` reads operator configuration from `settings.json` in the plugin state directory (`TR_PLUGIN_STATE_DIR`, or `TR_STORAGE_SETTINGS` for an explicit path): `volumeProtection` maps mount path to protection class, and `pressureTargetVolume` names the external candidate volume. `parseMounts(raw, {volumeProtection})` applies the map; `pressureReport({..., pressureTargetVolume})` filters candidates by the configured target. No operator volume name is a literal in `mounts.mjs` or `pressure.mjs`.

@@ -150,3 +150,12 @@ Local generated cross-pool round trip proven on internal Data and AI Models offl
 ST-016 next bounded increment: validate System Monitor activity receipt reason/state/coverage consistency; add regression tests for conflicting reasons and preserve valid path-changed and legacy receipts. Re-run owner gate; do not mark atomic ownership complete.
 
 ST-017 accounting and alias regression fixed; 7/7 focused tests. Full owner gate and exact bundle synchronization required. Atomic direct ownership remains a separate cross-owner contract: SSSS FileLeaseStore is exact-target only, current managed workspace protocol checks ancestors/descendants. Do not replace with independent leases or modify live preflight during concurrent owner changes.
+
+
+## 2026-12-17 — Disk-pressure recovery and external dependency consolidation
+Fleet maintenance timeout now aligned to owner operation (540s transport, 600s enclosing CLI), 6 focused tests passed. Plugin Manager external selection 7 focused tests passed, real migration fixture skipped. Core preflight remains held by stale dependency tree/verified disk-space check; no live daemon changes. Validate actual migration and recover capacity before release.
+
+## Configuration-driven volume protection (2026-12-18)
+1. Move the volume protection map and pressure target volume to `settings.json`; add `settings.mjs` and wire `parseMounts` / `pressureReport`.
+2. Update mounts/pressure tests to pass the configuration; verify identical protection classes and candidate selection.
+3. Fix the lockfile (`@gregiteen/ssss-cli` 0.18.0 integrity, `total-recall-brain` 3.52.29) and the skill version to 0.1.1. Full gates 3/3, 0 findings.
