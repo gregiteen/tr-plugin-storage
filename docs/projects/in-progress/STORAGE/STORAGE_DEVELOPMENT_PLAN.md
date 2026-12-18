@@ -164,6 +164,6 @@ Fleet maintenance timeout now aligned to owner operation (540s transport, 600s e
 
 ## Cloud daemon owns scheduled tasks; Logic backup scheduled (2026-12-18)
 1. Set the cloud daemon to full: `daemon mode full`, systemd drop-in `TR_DAEMON_MODE=full`, `systemctl restart total-recall-server`. Verify `daemon status` `mode: full`, `mode_source: runtime-receipt`; first tick skipped missed slots with no backfill; queue empty; no AI spend delta.
-2. The Mini backup binding is per-home and the script needs `/Volumes/Logic` + Google Drive desktop, so port the schedule: cloud composed command `my-passport-logic-backup` (mesh exec to Mini) and cloud binding `binding-df549364f359d6f63635` with `automations schedule ... --cron "0 19 * * *" --timeout-ms 585000`.
+2. The Mini backup binding is per-home and the script needs `/Volumes/Logic` + Google Drive desktop, so port the schedule: cloud composed command `my-passport-logic-backup` (mesh exec to Mini) and cloud binding `binding-df549364f359d6f63635` with `automations schedule ... --cron "0 2 * * *" UTC (19:00 Denver) --timeout-ms 585000`.
 3. Verify: `automations list` shows the cloud plugin task; `automations run binding-...` returned `exit_code: 0`; `--status` returns `cloudVerified: true`.
 4. Auth/google-accounts hardening for backup verification: keychain retries 4; concurrent token refresh adopts winner's token (18/30 failures → 0/30).
