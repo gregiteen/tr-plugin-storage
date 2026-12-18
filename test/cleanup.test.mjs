@@ -11,6 +11,16 @@ test('accepts the current System Monitor Codex bundle cache without widening the
  const result=await cleanupPlan(async()=>({...preview(),steps:[{kind:'cache',path:home+'/Library/Caches/com.openai.codex',bytes:123,removed:false}]}),{home});
  assert.equal(result.state,'observed');assert.equal(result.estimatedReclaimableBytes,123);
 });
+test('accepts the full System Monitor darwin cache list including node-gyp and total-recall',async()=>{
+ const steps=[
+  {kind:'cache',path:home+'/Library/Caches/node-gyp',bytes:40,removed:false},
+  {kind:'cache',path:home+'/Library/Caches/total-recall',bytes:0,removed:false},
+  {kind:'cache',path:home+'/Library/Caches/Google',bytes:83,removed:false},
+ ];
+ const result=await cleanupPlan(async()=>({...preview(),steps,estimated_reclaimable_bytes:123}),{home});
+ assert.equal(result.state,'observed');assert.equal(result.estimatedReclaimableBytes,123);
+ assert.equal(result.candidates.length,3);
+});
 test('unsafe owner results rejected',async()=>{
  for(const change of [{dry_run:false},{reclaimed_bytes:1},{node_modules:['repo']},{steps:[{kind:'cache',path:'/Volumes/Logic',bytes:123,removed:false}]},{estimated_reclaimable_bytes:999}]){
   const result=await cleanupPlan(async()=>({...preview(),...change}),{home});
