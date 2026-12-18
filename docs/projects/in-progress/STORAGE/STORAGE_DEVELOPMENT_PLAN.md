@@ -159,3 +159,11 @@ Fleet maintenance timeout now aligned to owner operation (540s transport, 600s e
 1. Move the volume protection map and pressure target volume to `settings.json`; add `settings.mjs` and wire `parseMounts` / `pressureReport`.
 2. Update mounts/pressure tests to pass the configuration; verify identical protection classes and candidate selection.
 3. Fix the lockfile (`@gregiteen/ssss-cli` 0.18.0 integrity, `total-recall-brain` 3.52.29) and the skill version to 0.1.1. Full gates 3/3, 0 findings.
+4. Resolve settings from operator state before the repo-local `TR_PLUGIN_STATE_DIR`; apply the protection map to remote mesh mounts (regression tests added).
+5. Match the cleanup allowlist to System Monitor `CACHE_DIRS` (node-gyp, total-recall, etc.).
+
+## Cloud daemon owns scheduled tasks; Logic backup scheduled (2026-12-18)
+1. Set the cloud daemon to full: `daemon mode full`, systemd drop-in `TR_DAEMON_MODE=full`, `systemctl restart total-recall-server`. Verify `daemon status` `mode: full`, `mode_source: runtime-receipt`; first tick skipped missed slots with no backfill; queue empty; no AI spend delta.
+2. The Mini backup binding is per-home and the script needs `/Volumes/Logic` + Google Drive desktop, so port the schedule: cloud composed command `my-passport-logic-backup` (mesh exec to Mini) and cloud binding `binding-df549364f359d6f63635` with `automations schedule ... --cron "0 19 * * *" --timeout-ms 585000`.
+3. Verify: `automations list` shows the cloud plugin task; `automations run binding-...` returned `exit_code: 0`; `--status` returns `cloudVerified: true`.
+4. Auth/google-accounts hardening for backup verification: keychain retries 4; concurrent token refresh adopts winner's token (18/30 failures → 0/30).

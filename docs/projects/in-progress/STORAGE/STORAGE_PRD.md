@@ -138,3 +138,6 @@ Maintain 40 GiB target with protected owner cleanup, verified external shared de
 
 ## Configuration-driven volume protection (2026-12-18)
 No operator-specific volume name may be a literal in runtime code. Volume protection classes and the pressure target volume come from the operator's Storage settings (`settings.json`), not source. The operator's existing volumes keep their protection classes and target through that configuration.
+
+## One cloud daemon and a working Logic backup schedule (2026-12-18)
+One daemon policy: the cloud daemon runs every scheduled automation; local daemons stay disabled. Scheduled tasks include the daily My Passport Logic backup: the schedule lives on the cloud daemon and delegates to the Mini (which holds `/Volumes/Logic` and the Google Drive desktop repository) over the mesh. Backup status must be verifiable (`my-passport-logic-backup --status` and `storage backup-health`), and a failed run must be reported, never silently skipped.
